@@ -1,0 +1,798 @@
+{
+  "name": "Agente IA _Formulario",
+  "nodes": [
+    {
+      "parameters": {
+        "multipleMethods": true,
+        "path": "startup-form_v4a",
+        "responseMode": "responseNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        -672,
+        304
+      ],
+      "id": "369b7d13-9aeb-4a90-89ad-b28c64661941",
+      "name": "Webhook",
+      "webhookId": "799d7b78-5d4e-4363-ba6c-92da63a327ef"
+    },
+    {
+      "parameters": {
+        "html": "<!doctype html>\n<html lang=\"pt-br\">\n<head>\n  <meta charset=\"utf-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\" />\n  <title>Cadastro Startup + Uploads</title>\n  <style>\n    :root{--fg:#111;--bg:#fff;--muted:#777;--bd:#e8e8e8;}\n    html,body{background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;margin:0}\n    .wrap{max-width:900px;margin:40px auto;padding:0 18px}\n    h1{font-size:1.6rem;margin:0 0 16px}\n    fieldset{border:1px solid var(--bd);border-radius:10px;margin:18px 0;padding:16px}\n    legend{padding:0 8px;font-weight:600}\n    label{display:block;margin:10px 0 6px;font-size:.95rem}\n    input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:8px;background:#fff;color:var(--fg);font-size:.95rem}\n    input[type=file]{padding:10px;border:1px dashed var(--bd);background:#fafafa}\n    .row{display:grid;gap:12px}\n    .cols-2{grid-template-columns:1fr 1fr}\n    .cols-3{grid-template-columns:1fr 1fr 1fr}\n    .muted{color:var(--muted);font-size:.9rem}\n    .actions{display:flex;gap:12px;margin:18px 0}\n    button{appearance:none;border:1px solid #000;background:#000;color:#fff;padding:12px 16px;border-radius:10px;font-weight:600;cursor:pointer}\n    button.secondary{background:#fff;color:#000}\n  </style>\n</head>\n<body>\n  <div class=\"wrap\">\n    <h1>Cadastro da Startup + Uploads</h1>\n\n    <!-- IMPORTANTE: method=POST e enctype=multipart/form-data -->\n   <form action=\"https://isanex.app.n8n.cloud/webhook/startup-form_v4a\"\n      method=\"POST\"\n      enctype=\"multipart/form-data\">\n\n      <!-- Dados da empresa -->\n      <fieldset>\n        <legend>Empresa</legend>\n        <div class=\"row cols-2\">\n          <div>\n            <label for=\"cnpj\">CNPJ (apenas números)</label>\n            <input id=\"cnpj\" name=\"cnpj\" inputmode=\"numeric\" pattern=\"[0-9]{14}\" maxlength=\"14\" required />\n            <div class=\"muted\">Ex.: 12345678000199</div>\n          </div>\n          <div>\n            <label for=\"rs_informada\">Razão social (informada)</label>\n            <input id=\"rs_informada\" name=\"rs_informada\" placeholder=\"Razão social como informado no formulário\" />\n          </div>\n        </div>\n      </fieldset>\n\n      <!-- Pessoa principal -->\n      <fieldset>\n        <legend>Responsável / Fundador (principal)</legend>\n        <div class=\"row cols-2\">\n          <div>\n            <label for=\"p_nome\">Nome</label>\n            <input id=\"p_nome\" name=\"p_nome\" required />\n          </div>\n          <div>\n            <label for=\"p_cargo\">Cargo</label>\n            <input id=\"p_cargo\" name=\"p_cargo\" placeholder=\"CEO, CTO, etc.\" />\n          </div>\n        </div>\n        <div class=\"row cols-3\">\n          <div>\n            <label for=\"p_formacao\">Formação</label>\n            <input id=\"p_formacao\" name=\"p_formacao\" />\n          </div>\n          <div>\n            <label for=\"p_experiencia\">Experiência</label>\n            <input id=\"p_experiencia\" name=\"p_experiencia\" />\n          </div>\n          <div>\n            <label for=\"p_papel\">Papel no projeto</label>\n            <input id=\"p_papel\" name=\"p_papel\" />\n          </div>\n        </div>\n        <div class=\"row cols-2\">\n          <div>\n            <label for=\"p_linkedin\">LinkedIn</label>\n            <input id=\"p_linkedin\" name=\"p_linkedin\" placeholder=\"https://www.linkedin.com/in/...\" />\n          </div>\n          <div>\n            <label for=\"p_email\">E-mail</label>\n            <input id=\"p_email\" name=\"p_email\" type=\"email\" required />\n          </div>\n        </div>\n        <label for=\"outros_membros\">Outros membros</label>\n        <textarea id=\"outros_membros\" name=\"outros_membros\" rows=\"4\" placeholder='[{\"nome\":\"...\",\"cargo\":\"...\",\"email\":\"...\"}, ...]'></textarea>\n      </fieldset>\n\n      <!-- Uploads -->\n      <fieldset>\n        <legend>Arquivos (uploads)</legend>\n        <label for=\"pitch_pdf\">Pitch (PDF)</label>\n        <input id=\"pitch_pdf\" name=\"pitch_pdf\" type=\"file\" accept=\".pdf\" />\n\n        <div class=\"row cols-2\">\n          <div>\n            <label for=\"planilha\">Planilha (XLSX ou CSV)</label>\n            <input id=\"planilha\" name=\"planilha\" type=\"file\" accept=\".xlsx,.csv\" />\n          </div>\n          <div>\n            <label for=\"video\">Vídeo (MP4/MOV) ou Áudio (MP3/WAV)</label>\n            <input id=\"video\" name=\"video\" type=\"file\" accept=\"video/*,audio/*\" />\n          </div>\n        </div>\n        <div class=\"muted\">Envie o que tiver; o fluxo tolera ausências.</div>\n      </fieldset>\n\n      <div class=\"actions\">\n        <button type=\"submit\">Enviar</button>\n        <button type=\"reset\" class=\"secondary\">Limpar</button>\n      </div>\n    </form>\n  </div>\n</body>\n</html>\n"
+      },
+      "type": "n8n-nodes-base.html",
+      "typeVersion": 1.2,
+      "position": [
+        -64,
+        -192
+      ],
+      "id": "84c68bad-4de0-4df3-9bbb-1403efc42d69",
+      "name": "HTML"
+    },
+    {
+      "parameters": {
+        "respondWith": "text",
+        "responseBody": "=={{$json[\"html\"]}}\n",
+        "options": {
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "text/html; charset=utf-8"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        192,
+        -192
+      ],
+      "id": "bb815da2-0785-4dd7-b005-03ce23873ef6",
+      "name": "Respond to Webhook"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// === Entrada (corpo do POST ou o próprio $json) =============================\n\n/** @type {Record<string, any>} */\nconst headers =\n  ($json && typeof $json.headers === 'object' && $json.headers) ? $json.headers : {};\n\nconst contentType =\n  (headers && (headers['content-type'] || headers['Content-Type'])) || '(sem content-type)';\n\n// Alguns webhooks mandam os campos em $json.body; outros, direto no $json\nconst hasBodyObj =\n  $json &&\n  typeof $json.body === 'object' &&\n  $json.body !== null &&\n  Object.keys($json.body).length > 0;\n\nconst inJson = hasBodyObj ? $json.body : $json;\n\n// Debug opcional\nconsole.log('DEBUG Webhook =>', {\n  contentType,\n  cnpj: inJson?.cnpj,\n  email: inJson?.p_email || inJson?.email,\n});\n\n// === Normaliza CNPJ =========================================================\nconst raw = (inJson?.cnpj ?? inJson?.cnpjLimpo ?? '').toString();\nconst cnpjLimpo = raw.replace(/\\D/g, '');\n\n// === Validação DV do CNPJ ===================================================\nfunction dvCalc(digs) {\n  let s = 0, p = 2;\n  for (let i = digs.length - 1; i >= 0; i--) {\n    s += Number(digs[i]) * p;\n    p = (p === 9) ? 2 : p + 1;\n  }\n  const m = s % 11;\n  return (m < 2) ? 0 : 11 - m;\n}\nfunction isCnpj(str) {\n  if (!/^\\d{14}$/.test(str)) return false;\n  const d1 = dvCalc(str.slice(0, 12));\n  const d2 = dvCalc(str.slice(0, 12) + d1);\n  return str.slice(12) === `${d1}${d2}`;\n}\nconst cnpjValido = isCnpj(cnpjLimpo);\n\n// === Equipe (array) =========================================================\nconst equipe = [\n  {\n    nome: inJson?.p_nome || '',\n    cargo: inJson?.p_cargo || '',\n    formacao: inJson?.p_formacao || '',\n    experiencia: inJson?.p_experiencia || '',\n    papel: inJson?.p_papel || '',\n    linkedin: inJson?.p_linkedin || '',\n    email: inJson?.p_email || '',\n  },\n];\n\ntry {\n  if (inJson?.outros_membros) {\n    const extra = JSON.parse(inJson.outros_membros);\n    if (Array.isArray(extra)) equipe.push(...extra);\n  }\n} catch { /* ignora JSON mal-formatado */ }\n\n// === Saída base =============================================================\nconst out = {\n  json: {\n    ...inJson,\n    cnpjLimpo,\n    cnpjValido,\n    equipe,\n    emailDestino: inJson?.p_email || inJson?.email || '',\n  },\n};\n\n// === Copia binários, se houver =============================================\nif ($binary && Object.keys($binary).length) {\n  const bin = {};\n  for (const k of Object.keys($binary)) bin[k] = $binary[k];\n  // @ts-ignore – o n8n aceita \"binary\" na saída\n  out.binary = bin;\n}\n\nreturn out;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -128,
+        224
+      ],
+      "id": "06564380-f39d-41c8-8143-561a9b0ca6d2",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "dd3b2f8e-33b5-4b15-a900-e6d9b79d3814",
+              "leftValue": "={{$json.cnpjValido}}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        80,
+        224
+      ],
+      "id": "bcf03c40-779d-4af7-994a-9260f557eaee",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "url": "=https://brasilapi.com.br/api/cnpj/v1/{{$json.cnpjLimpo}}\n",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        304,
+        176
+      ],
+      "id": "26f3a869-d72b-4003-bf0e-7ded2e668715",
+      "name": "HTTP Request",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"erro\":\"CNPJ inválido (DV) — verifique os 14 dígitos\"}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        528,
+        528
+      ],
+      "id": "fcebfbad-4fbc-47d8-9ae9-2e2e2f507dbf",
+      "name": "Respond to Webhook1"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "pitch_pdf",
+        "options": {
+          "joinPages": true
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        -160
+      ],
+      "id": "731ca461-11eb-403a-933b-5b54048140cd",
+      "name": "pitch",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "xlsx",
+        "binaryPropertyName": "planilha",
+        "options": {
+          "headerRow": true,
+          "readAsString": true
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        0
+      ],
+      "id": "9f16b6eb-1b15-4d51-a925-898c34d928a2",
+      "name": "planilha",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "binaryPropertyName": "planilha",
+        "options": {
+          "headerRow": true
+        }
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        176
+      ],
+      "id": "498b9b70-b979-4952-905e-c57c705f0e11",
+      "name": "planilha1",
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "resource": "audio",
+        "operation": "transcribe",
+        "binaryPropertyName": "video",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1168,
+        352
+      ],
+      "id": "3681a6aa-0757-4041-91d8-3b9dc519881b",
+      "name": "Transcribe a recording",
+      "credentials": {
+        "openAiApi": {
+          "id": "ZFNRxBbUAFSkrvea",
+          "name": "OpenAi account 2"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "notes": "25 MB (se maior, comprimir/particionar)."
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * Code in JavaScript1 (pós-extratores)\n * Consolida tudo em um texto único para o LLM e carrega a equipe do node de normalização.\n * Tolerante a entradas ausentes (sem áudio, sem PDF, sem planilhas, etc.).\n */\n\n/* ------------------------------ helpers ------------------------------ */\n\n// Pega TODOS os items (array) de um nó; se não existir, retorna [].\nfunction itemsOf(nodeName, outputIndex = 0, runIndex = 0) {\n  try {\n    const arr = $items(nodeName, runIndex, outputIndex);\n    return Array.isArray(arr) ? arr : [];\n  } catch (_) {\n    return [];\n  }\n}\n\n// Pega o PRIMEIRO json de um nó; se não existir, retorna null.\nfunction firstJsonOf(nodeName, outputIndex = 0, runIndex = 0) {\n  const arr = itemsOf(nodeName, outputIndex, runIndex);\n  return arr[0]?.json ?? null;\n}\n\n// Garante um array pequeno (amostra) e cabeçalhos legíveis para planilhas\nfunction sheetSample(jsonRows, limit = 50) {\n  const rows = Array.isArray(jsonRows) ? jsonRows : [];\n  const sample = rows.slice(0, limit);\n  const headers = Object.keys(sample[0] || {});\n  return { headers, sample };\n}\n\n// Limita tamanho do texto final para não estourar tokens\nfunction limitText(s, max = 25000) {\n  if (!s) return '';\n  return s.length > max\n    ? s.slice(0, max) + '\\n\\n---\\n\\n[Conteúdo truncado para resumo]'\n    : s;\n}\n\n/* ------------------------------ pega entradas ------------------------------ */\n\n// Ajuste os nomes aqui se você renomeou nós:\nconst NODE = {\n  equipeOrigem: \"Code in JavaScript\", // o node de normalização do formulário (onde montou `equipe`)\n  transcribe:   \"Transcribe a recording\",\n  pdf:          \"pitch\",\n  xlsx:         \"planilha\",\n  csv:          \"planilha1\",\n};\n\n// Equipe (tenta do node original; fallback no item atual se vier encadeado)\nconst equipe =\n  firstJsonOf(NODE.equipeOrigem)?.equipe ??\n  $json?.equipe ??\n  [];\n\n// Transcrição (pode não existir)\nconst transcribeJson = firstJsonOf(NODE.transcribe);\nconst transcript = transcribeJson?.text ?? '';\n\n// PDF (pode ser 1+ items; junta todos os .text)\nconst pdfItems = itemsOf(NODE.pdf);\nconst pdfText = pdfItems.map(i => i.json?.text).filter(Boolean).join('\\n');\n\n// XLSX (pode sair como 1 item com array dentro ou N items — pego todos items e trato como linhas)\nconst xlsxItems = itemsOf(NODE.xlsx);\nconst xlsxRows =\n  xlsxItems.length === 1 && Array.isArray(xlsxItems[0].json?.data)\n    ? xlsxItems[0].json.data\n    : xlsxItems.map(i => i.json);\nconst xlsxInfo = sheetSample(xlsxRows);\n\n// CSV (mesma lógica do XLSX)\nconst csvItems = itemsOf(NODE.csv);\nconst csvRows =\n  csvItems.length === 1 && Array.isArray(csvItems[0].json?.data)\n    ? csvItems[0].json.data\n    : csvItems.map(i => i.json);\nconst csvInfo = sheetSample(csvRows);\n\n/* ------------------------------ monta texto ------------------------------ */\n\nconst partes = [];\n\n// 1) Transcrição\nif (transcript) {\n  partes.push(`# Transcrição do Vídeo/Áudio\\n\\n${transcript}`);\n}\n\n// 2) PDF\nif (pdfText) {\n  partes.push(`# Pitch (PDF)\\n\\n${pdfText}`);\n}\n\n// 3) XLSX (amostra)\nif (xlsxInfo.sample.length) {\n  partes.push(\n    `# Planilha (XLSX, amostra)\\n\\n` +\n    `Cabeçalhos: ${xlsxInfo.headers.join(', ')}\\n` +\n    `Amostra(≤${xlsxInfo.sample.length}): ${JSON.stringify(xlsxInfo.sample)}`\n  );\n}\n\n// 4) CSV (amostra)\nif (csvInfo.sample.length) {\n  partes.push(\n    `# Planilha (CSV, amostra)\\n\\n` +\n    `Cabeçalhos: ${csvInfo.headers.join(', ')}\\n` +\n    `Amostra(≤${csvInfo.sample.length}): ${JSON.stringify(csvInfo.sample)}`\n  );\n}\n\nlet texto_limpo = limitText(partes.join('\\n\\n---\\n\\n'), 25000);\n\n/* ------------------------------ saída ------------------------------ */\n\nreturn [\n  {\n    json: {\n      texto_limpo,\n      equipe,\n    },\n  },\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1536,
+        176
+      ],
+      "id": "7164742b-9d8d-4bd9-ba3a-0804ba884869",
+      "name": "Code in JavaScript1"
+    },
+    {
+      "parameters": {
+        "modelId": {
+          "__rl": true,
+          "value": "gpt-4o-mini",
+          "mode": "id"
+        },
+        "messages": {
+          "values": [
+            {
+              "content": "Você é analista de investimentos. Seja objetivo e não invente dados.\nResponda em Markdown com títulos e listas.\n",
+              "role": "system"
+            },
+            {
+              "content": "=Você é analista de investimentos. Produza um resumo com as seções:\nVisão Geral, Produto/Serviço, Mercado e Público-Alvo, Modelo de Negócio,\nEquipe, Métricas e Tração, Desafios e Próximos Passos.\nSeja objetivo, sem inventar dados.\nConteúdo: {{$json.texto_limpo}}\n"
+            }
+          ]
+        },
+        "options": {
+          "maxTokens": 1800,
+          "temperature": 0.2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.openAi",
+      "typeVersion": 1.8,
+      "position": [
+        1760,
+        176
+      ],
+      "id": "ba3b8f0e-825a-427a-bb1c-78e6b0bf6ada",
+      "name": "Message a model"
+    },
+    {
+      "parameters": {
+        "jsCode": "// ajuste os nomes conforme estão no seu canvas:\nconst base = $node[\"Code in JavaScript\"].json;         // nó de normalização\nconst oficial = $node[\"HTTP Request\"].json.body || {};  // BrasilAPI (com Include headers)\nconst resumo_md = $node[\"Message a model\"].json.text || \"\";\n\nconst cadastro = {\n  id_startup: `ST${Date.now()}`,\n  cnpj: base.cnpjLimpo.replace(/^(\\d{2})(\\d{3})(\\d{3})(\\d{4})(\\d{2})$/,'$1.$2.$3/$4-$5'),\n  razao_social: base.rs_informada || oficial.razao_social || \"\",\n  equipe: base.equipe || [],\n  mercado: {\n    setor: (oficial.cnae?.descricao || oficial.cnae_principal || \"\") || \"\",\n    concorrentes: [],\n    macro: {}\n  },\n  dados_financeiros: {\n    receita_anual: 0,\n    investimento_solicitado: 0\n  },\n  oficial: {\n    nome_fantasia: oficial.nome_fantasia || \"\",\n    cnae_principal: (oficial.cnae?.codigo || oficial.cnae_principal || \"\") || \"\",\n    situacao: (oficial.descr_situacao_cadastral || oficial.situacao || \"\") || \"\"\n  },\n  resumo_markdown: resumo_md\n};\n\nreturn [{ json: cadastro }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2112,
+        176
+      ],
+      "id": "044bb39e-2063-4c95-81ca-16c9c96d426a",
+      "name": "Agente 2 - chama"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Gera 10 feedbacks simulados (1-5) e calcula notas/medias\nfunction simulaFeedback(n=10){\n  const k = ['clareza','utilidade','preco','intencao_compra'];\n  const arr = [];\n  for (let i=0;i<n;i++){\n    const it = {};\n    k.forEach(x => it[x] = 1 + Math.floor(Math.random()*5));\n    it.coment = 'OK';\n    arr.push(it);\n  }\n  return arr;\n}\n\nconst cad = $json;\nconst fb = simulaFeedback(10);\n\n// médias por dimensão\nconst dims = Object.keys(fb[0]).filter(k => k !== 'coment');\nconst medias = dims.reduce((a,k) => {\n  a[k] = fb.reduce((s,i)=>s+i[k],0) / fb.length;\n  return a;\n}, {});\nconst mediaGlobal = Object.values(medias).reduce((s,v)=>s+v,0) / Object.values(medias).length;\n\n// subnotas 0–10 (heurística simples)\nconst M = 6 + Math.min(4, (medias.intencao_compra - 3) * 2); // mercado/end-fit\nconst P = 6 + Math.min(4, (medias.utilidade       - 3) * 2); // produto\nconst T = 5 + Math.min(5, (mediaGlobal            - 3) * 2); // tração/métricas (proxy)\nconst E = 6 + Math.min(4, 2);                                 // time (fixo simples)\nconst R = 4;                                                  // riscos (quanto maior, pior)\n\nconst nota_final = +(0.3*M + 0.2*P + 0.2*T + 0.2*E + 0.1*(10 - R)).toFixed(1);\nconst recomendacao = nota_final >= 8 ? 'Avançar' : (nota_final >= 6.5 ? 'Reavaliar' : 'Rejeitar');\n\nreturn [{\n  json: {\n    id_startup: cad.id_startup,\n    feedback_media: +mediaGlobal.toFixed(2),\n    nota_final,\n    recomendacao,\n    feedbacks: fb,\n    medias\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2320,
+        176
+      ],
+      "id": "605668f9-0706-44d0-9276-112575a7aa1d",
+      "name": "chame de Agente 3"
+    },
+    {
+      "parameters": {
+        "mode": "markdownToHtml",
+        "markdown": "={{$node[\"Message a model\"].json.text}}\n",
+        "destinationKey": "html",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.markdown",
+      "typeVersion": 1,
+      "position": [
+        2528,
+        176
+      ],
+      "id": "c2dfd65d-ce18-4b30-a5b2-b5f451a1f6ac",
+      "name": "Markdown"
+    },
+    {
+      "parameters": {
+        "jsCode": "/* global $node */  // (opcional, só para o linter parar de reclamar)\n\n// helper: pega o JSON do primeiro item de entrada\nconst in0 = ($input.all()?.[0]?.json) ?? {};\n\n// o HTML vindo do Markdown (este Code vem logo após o Markdown)\nconst resumoHtml = in0.html || \"\";\n\n// helpers para ler outros nós (iguais ao que te passei antes)\nfunction from(nodeName) {\n  try {\n    // @ts-ignore  (n8n injeta $node em runtime)\n    const n = $node[nodeName];\n    return (n && n.json) ? n.json : {};\n  } catch (_) {\n    return {};\n  }\n}\n\n// ajuste exatamente os nomes dos nós no canvas\nconst cad = from('Agente 2 - chama');\nconst a3  = from('chame de Agente 3');\n\nfunction h(s){ return (s ?? '').toString(); }\n\nconst html = `<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<title>Relatório - ${h(cad.razao_social)}</title>\n<style>\n  body{font-family:system-ui,Segoe UI,Roboto,Arial;margin:40px;color:#111;background:#fff}\n  h1,h2{margin:.2rem 0 .4rem} h1{font-size:20px}\n  .section{margin:16px 0;padding:12px;border:1px solid #eee;border-radius:8px}\n  .badge{padding:6px 10px;border:1px solid #000;border-radius:999px;display:inline-block}\n  ul{margin:0 0 0 18px} td,th{border:1px solid #eee;padding:6px 8px}\n</style>\n</head>\n<body>\n  <h1>Relatório — ${h(cad.razao_social)} <span class=\"badge\">${h(cad.cnpj)}</span></h1>\n\n  <div class=\"section\">\n    <strong>CNAE:</strong> ${h(cad.oficial?.cnae_principal)} &nbsp; | &nbsp;\n    <strong>Situação:</strong> ${h(cad.oficial?.situacao)}\n  </div>\n\n  <div class=\"section\">\n    <h2>Equipe</h2>\n    <ul>${(cad.equipe || [])\n      .map(m => `<li>${h(m.nome)} — ${h(m.cargo)} (${h(m.email || '')})</li>`)\n      .join('')}</ul>\n  </div>\n\n  <div class=\"section\">\n    <h2>Resumo (Vídeo/PDF/Planilha)</h2>\n    ${resumoHtml}\n  </div>\n\n  <div class=\"section\">\n    <h2>Dados de Mercado (resumo)</h2>\n    <div><strong>Setor:</strong> ${h(cad.mercado?.setor || '')}</div>\n  </div>\n\n  <div class=\"section\">\n    <h2>Feedback & Nota</h2>\n    <p><strong>Média de feedbacks:</strong> ${h(a3.feedback_media)}</p>\n    <p><strong>Nota final:</strong> ${h(a3.nota_final)} — <em>${h(a3.recomendacao)}</em></p>\n  </div>\n</body>\n</html>`;\n\nreturn [{ json: { html } }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2192,
+        592
+      ],
+      "id": "5ce89314-a07b-408d-818c-b1727b2babd0",
+      "name": "Code in JavaScript2"
+    },
+    {
+      "parameters": {
+        "respondWith": "binary",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "={{ $binary.document.mimeType }}\n"
+              },
+              {
+                "name": "Content-Disposition",
+                "value": "inline; filename=\"relatorio.html\""
+              },
+              {
+                "name": "Cache-Control",
+                "value": "no-store"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        3760,
+        336
+      ],
+      "id": "dcef3b58-5312-406a-a957-b78b644a7d24",
+      "name": "Respond to Webhook2",
+      "disabled": true
+    },
+    {
+      "parameters": {
+        "sendTo": "={{$node[\"Code in JavaScript\"].json.emailDestino}}",
+        "subject": "=Relatório – CNPJ {{$node[\"Code in JavaScript\"].json.cnpjLimpo}}",
+        "message": "={{$node[\"HTML Feedback\"].json.html}}\n",
+        "options": {
+          "attachmentsUi": {
+            "attachmentsBinary": [
+              {
+                "property": "relatorio"
+              },
+              {
+                "property": "pitch"
+              },
+              {
+                "property": "planilha"
+              },
+              {
+                "property": "planilha1"
+              },
+              {
+                "property": "video"
+              }
+            ]
+          }
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        2400,
+        1040
+      ],
+      "id": "40b1589a-44f8-47bc-90bc-de86a3cc4508",
+      "name": "Send a message",
+      "webhookId": "55b41141-5b55-4793-94fe-b33632c4130d"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "47c13532-d6c6-4d9d-944a-8da2fbc0510a",
+              "leftValue": "={{$json.cnpj ?? $json.body?.cnpj ?? $json.data?.cnpj}}\n",
+              "rightValue": "200",
+              "operator": {
+                "type": "boolean",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        544,
+        160
+      ],
+      "id": "9f99e9a0-55e4-422a-a89c-b3f8a9d57a1c",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{ \"erro\": \"CNPJ não encontrado\" }\n",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.4,
+      "position": [
+        832,
+        416
+      ],
+      "id": "35eb9723-867b-48e4-be41-a84b824469df",
+      "name": "Respond to Webhook3"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// Modo: Run Once for Each Item\n\n// pega o HTML que veio do node anterior (se não vier, usa string vazia)\nconst html = typeof $json.html === 'string' ? $json.html : '';\n\n// devolve um objeto (não array) mantendo os campos originais + html\nreturn {\n  json: {\n    ...$json,\n    html,\n  },\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2672,
+        592
+      ],
+      "id": "eb4a9c4d-7f55-432b-bd06-4548119dad80",
+      "name": "HTML Feedback"
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "// --- Lê o item atual (no modo \"Run Once for Each Item\")\nconst agentResponse = $json.response ?? $json.data ?? \"Sem análise do agente disponível.\";\nconst feedbacks     = $json.feedbacks ?? $json.feedbacksClientes ?? [];\nconst dadosPdf      = $json.dados_pdf ?? $json.pdfText ?? \"\";\n\n// Estatísticas simples\nconst total = feedbacks.length;\nconst media = total > 0\n  ? (feedbacks.reduce((s, f) => s + (Number(f.nota) || 0), 0) / total).toFixed(2)\n  : \"0.00\";\n\n// Lista de feedbacks (markdown)\nconst lista = feedbacks.map((f, i) =>\n  `**${f.cliente || \"Cliente\"}** — Nota: ${f.nota ?? \"-\"}\\n_${f.comentario || \"\"}_`\n).join(\"\\n\\n\");\n\n// Markdown final (relatório)\nconst textoRelatorio = `\n### 🧾 Relatório de Feedback\n${new Date().toLocaleDateString(\"pt-BR\")}\n\n---\n\n### 🧩 Texto do PDF analisado\n${dadosPdf || \"_(sem texto de PDF)_\"} \n\n---\n\n### 🤖 Análise do Agente\n${agentResponse}\n\n---\n\n### 💬 Feedbacks (${total})\n${lista || \"_(nenhum feedback)_\"}\n\n---\n\n### 📊 Estatísticas\n**Média de satisfação:** **${media}**\n`;\n\n// No modo \"Run Once for Each Item\" o retorno é **um objeto**, não array\nreturn {\n  json: {\n    relatorio_md: textoRelatorio\n  }\n};\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2432,
+        592
+      ],
+      "id": "f001a09e-b140-4eb9-9274-a89a149430c2",
+      "name": "Relatório Final"
+    },
+    {
+      "parameters": {
+        "jsCode": "// lê o HTML do node anterior\nconst html = $json.html || '';\nconst buff = Buffer.from(html, 'utf8');\n\nreturn [{\n  json: $json,            // mantém seu JSON\n  binary: {\n    // nome amigável para o anexo do relatório\n    relatorio: {\n      data: buff.toString('base64'),\n      fileName: 'relatorio.html',\n      mimeType: 'text/html',\n    }\n  }\n}];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        1040
+      ],
+      "id": "1548616d-b95d-402e-8023-a0240fc9acf9",
+      "name": "HTML → Binary1"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1392,
+        1040
+      ],
+      "id": "b3d60be7-153d-4a57-9d9e-486199b0963b",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "// Junta tudo que chegou do Merge (json + binários) em um único item\nconst items = $input.all();\nconst out = { json: {}, binary: {} };\n\n// Mescla JSONs e binários dos itens de entrada\nfor (const it of items) {\n  if (it.json) Object.assign(out.json, it.json);\n  if (it.binary) {\n    for (const [k, v] of Object.entries(it.binary)) {\n      out.binary[k] = v;\n    }\n  }\n}\n\n// Se ainda não existir o binário \"relatorio\", cria a partir do HTML em out.json.html\nif (!out.binary.relatorio) {\n  const html = (typeof out.json.html === 'string') ? out.json.html : '';\n  if (html) {\n    const buff = Buffer.from(html, 'utf8');\n    out.binary.relatorio = {\n      data: buff.toString('base64'),\n      fileName: 'relatorio.html',\n      mimeType: 'text/html',\n    };\n  }\n}\n\n// (Opcional) Mantenha só as chaves de binário que você quer enviar por e-mail\nconst keep = ['relatorio', 'pitch', 'planilha', 'planilha1', 'video'];\nfor (const k of Object.keys(out.binary)) {\n  if (!keep.includes(k)) delete out.binary[k];\n}\n\nreturn [out];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1760,
+        1040
+      ],
+      "id": "134d897a-0062-4f82-aaa4-55bd4a47586d",
+      "name": "Passa arquivos"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "HTML",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "HTML": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "pitch": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "planilha": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "planilha1": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Transcribe a recording": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript1": {
+      "main": [
+        [
+          {
+            "node": "Message a model",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Message a model": {
+      "main": [
+        [
+          {
+            "node": "Agente 2 - chama",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agente 2 - chama": {
+      "main": [
+        [
+          {
+            "node": "chame de Agente 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "chame de Agente 3": {
+      "main": [
+        [
+          {
+            "node": "Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Markdown": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript2": {
+      "main": [
+        [
+          {
+            "node": "Relatório Final",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        []
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "pitch",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "planilha",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "planilha1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Transcribe a recording",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Respond to Webhook3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML Feedback": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Relatório Final": {
+      "main": [
+        [
+          {
+            "node": "HTML Feedback",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTML → Binary1": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Passa arquivos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Passa arquivos": {
+      "main": [
+        [
+          {
+            "node": "HTML → Binary1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "9a90ef40-a2f0-4458-8cb0-0c2906607a86",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f4e3747d5922b7bf04fe205cee7e53b2a04bf81685075c265d92f6eaa9347843"
+  },
+  "id": "JPeGkWTBOIYXABFJ",
+  "tags": []
+}
